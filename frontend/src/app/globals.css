@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+
+:root {
+  --bg: #0e0e0f;
+  --surface: #151416;
+  --text: #f0ede6;
+  --muted: #6b6867;
+  --accent: #c8a97e;
+  --border: rgba(200, 169, 126, 0.15);
+  --danger: #c0392b;
+  --success: #27ae60;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Three.js canvas — fixed behind everything */
+#three-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.page-content {
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hero-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.8;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.button-ghost {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  padding: 14px 40px;
+  border: 1px solid var(--accent);
+  background: rgba(200, 169, 126, 0.12);
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: none; /* GSAP controls all transitions */
+  box-shadow: 0 0 16px rgba(200, 169, 126, 0.2);
+}
+
+.button-ghost:hover:not(:disabled) {
+  background: rgba(200, 169, 126, 0.18);
+  box-shadow: 0 0 24px rgba(200, 169, 126, 0.3);
+}
+
+.button-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Stream section ────────────────────────────────────────── */
+.stream-section {
+  padding: 80px 0 120px;
+}
+
+.stream-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── URL bar ───────────────────────────────────────────────── */
+.url-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  align-items: center;
+}
+
+.url-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.url-go {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.url-go:hover {
+  background: rgba(200, 169, 126, 0.08);
+}
+
+/* ── Stream viewport ───────────────────────────────────────── */
+.stream-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 169, 126, 0.25);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(200, 169, 126, 0.08);
+  overflow: hidden;
+  background: #000;
+}
+
+/* Force noVNC canvas to fill the container */
+.stream-viewport canvas,
+.stream-viewport > div > canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* noVNC container div fill */
+.stream-viewport > div:first-child {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.stream-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: default;
+  /* transparent — lets noVNC render show through */
+  background: transparent;
+}
+
+.stream-overlay:focus {
+  outline: none;
+}
+
+/* ── End session button ────────────────────────────────────── */
+.end-button {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  padding: 10px 28px;
+  border: 1px solid rgba(192, 57, 43, 0.5);
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.end-button:hover {
+  background: rgba(192, 57, 43, 0.08);
+}

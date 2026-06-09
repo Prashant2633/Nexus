@@ -1,0 +1,17 @@
+{
+  "name": "nexus",
+  "private": true,
+  "scripts": {
+    "docker:build": "docker build -t nexus-browser ./docker",
+    "dev:backend": "cd backend && python run.py",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "setup:backend": "pip install -r backend/requirements.txt",
+    "setup:frontend": "cd frontend && npm install",
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "start": "npm run docker:build && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
